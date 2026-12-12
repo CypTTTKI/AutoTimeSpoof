@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
     <application
         android:label="AutoTimeSpoof"
         android:allowBackup="false">
-        <meta-data
-            android:name="xposedmodule"
-            android:value="true" />
-        <meta-data
-            android:name="xposeddescription"
-            android:value="Spoofs Settings.Global and Settings.System auto_time and auto_time_zone to 1" />
-        <meta-data
-            android:name="xposedminversion"
-            android:value="82" />
+
+        <meta-data android:name="xposedmodule" android:value="true" />
+        <meta-data android:name="xposeddescription" android:value="Spoofs auto time and virtual clock" />
+        <meta-data android:name="xposedminversion" android:value="82" />
+
+        <activity
+            android:name="com.custom.autotimespoof.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:name="com.custom.autotimespoof.TimeProvider"
+            android:authorities="com.custom.autotimespoof.timeprovider"
+            android:exported="true" />
     </application>
 </manifest>
