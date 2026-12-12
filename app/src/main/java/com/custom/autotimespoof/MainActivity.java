@@ -5,6 +5,8 @@ import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -18,6 +20,14 @@ public class MainActivity extends Activity {
 
     private TextView statusText;
     private SharedPreferences prefs;
+    private final Handler ticker = new Handler(Looper.getMainLooper());
+    private final Runnable tickRunnable = new Runnable() {
+        @Override
+        public void run() {
+            updateStatus();
+            ticker.postDelayed(this, 1000L);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +58,18 @@ public class MainActivity extends Activity {
         layout.addView(resetBtn);
 
         setContentView(layout);
-        updateStatus();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        ticker.post(tickRunnable);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        ticker.removeCallbacks(tickRunnable);
     }
 
     private void openDateTimePicker() {
@@ -72,7 +93,7 @@ public class MainActivity extends Activity {
         if (offset == 0L) {
             statusText.setText("Status: Real Time (No Spoof)");
         } else {
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd hh:mm a", Locale.US);
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss a", Locale.US);
             String virtualNow = sdf.format(new Date(System.currentTimeMillis() + offset));
             statusText.setText("Status: Spoofed\nUbora sees: " + virtualNow);
         }
