@@ -1,5 +1,6 @@
 package com.custom.autotimespoof;
 
+import android.os.SystemClock
 import android.app.Application;
 import android.content.ContentResolver;
 import android.content.Context;
@@ -129,5 +130,25 @@ public class AutoTimeHook implements IXposedHookLoadPackage {
                         }
                     }
                 });
+        XposedHelpers.findAndHookMethod(SystemClock.class, "elapsedRealtime",
+                new XC_MethodHook() {
+                    @Override
+                    protected void afterHookedMethod(MethodHookParam param) {
+                        if (offsetMs != 0L) {
+                            param.setResult((long) param.getResult() + offsetMs);
+                        }
+                    }
+                });
+
+        XposedHelpers.findAndHookMethod(SystemClock.class, "elapsedRealtimeNanos",
+                new XC_MethodHook() {
+                    @Override
+                    protected void afterHookedMethod(MethodHookParam param) {
+                        if (offsetMs != 0L) {
+                            param.setResult((long) param.getResult() + (offsetMs * 1_000_000L));
+                        }
+                    }
+                });
+        
     }
 }
