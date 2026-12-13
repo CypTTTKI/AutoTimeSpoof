@@ -1,6 +1,6 @@
 package com.custom.autotimespoof;
 
-import android.os.SystemClock
+import android.os.SystemClock;
 import android.app.Application;
 import android.content.ContentResolver;
 import android.content.Context;
